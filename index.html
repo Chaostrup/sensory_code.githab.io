@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<!-- saved from url=(0290)https://cf.gpt4agents.pro/files/b1ee6e78016b496aa34648d551f5b722/%D0%9F%D1%80%D1%8F%D0%BD%D0%B8%D0%BA-%D0%9E%D1%80%D0%B0%D0%BA%D1%83%D0%BB_%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%92%D0%B5%D0%B1_%D0%A2%D1%80%D0%B5%D0%BD%D0%B0%D0%B6%D0%B5%D1%80.html -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Пряник-Оракул — Интерактивный тренажёр Анны Сарафановой</title>
+<style>
+  :root {
+    --bg: #FDF8F2;
+    --card: #FFFFFF;
+    --primary: #7C4425;
+    --primary-light: #A05D38;
+    --accent: #D97724;
+    --accent-soft: #FDECE0;
+    --text: #2D1E17;
+    --text-muted: #6E584D;
+    --border: #E8D8C8;
+    --success: #2E7D32;
+    --success-bg: #E8F5E9;
+    --shadow: 0 4px 16px rgba(124, 68, 37, 0.08);
+    --radius: 18px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: 85px;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #7C4425 0%, #5A2E16 100%);
+    color: #FFF;
+    padding: 22px 18px 20px;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+    box-shadow: 0 4px 20px rgba(90, 46, 22, 0.18);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .badge-method {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+
+  .subtitle {
+    margin: 4px 0 0;
+    font-size: 13px;
+    opacity: 0.9;
+  }
+
+  .progress-pill {
+    background: rgba(255,255,255,0.2);
+    padding: 6px 12px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Container */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  /* Screens */
+  .screen {
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+  .screen.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .card-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .quote-box {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-style: italic;
+    margin: 12px 0;
+    font-size: 14.5px;
+  }
+
+  /* Tracker List */
+  .tracker-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    margin-bottom: 10px;
+    background: #FFF;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .tracker-item.done {
+    background: var(--success-bg);
+    border-color: #A5D6A7;
+  }
+
+  .checkbox-custom {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    border: 2px solid var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+    color: #FFF;
+    background: #FFF;
+    transition: 0.2s;
+  }
+
+  .tracker-item.done .checkbox-custom {
+    background: var(--success);
+    border-color: var(--success);
+  }
+
+  .tracker-info {
+    flex: 1;
+  }
+
+  .tracker-name {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+  }
+
+  .tracker-desc {
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .btn-open-ch {
+    background: var(--accent-soft);
+    color: var(--primary);
+    border: none;
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 14px;
+    border: none;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.1s, opacity 0.2s;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #FFF;
+  }
+
+  .btn-accent {
+    background: var(--accent);
+    color: #FFF;
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+  }
+
+  .btn-danger {
+    background: #C62828;
+    color: #FFF;
+  }
+
+  /* Textareas */
+  label.field-label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--primary);
+    margin: 14px 0 6px;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 95px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text);
+    background: #FFFCF9;
+    resize: vertical;
+  }
+
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #FFF;
+  }
+
+  .saved-badge {
+    font-size: 12px;
+    color: var(--success);
+    font-weight: 600;
+    margin-top: 4px;
+    display: inline-block;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .saved-badge.show {
+    opacity: 1;
+  }
+
+  /* Chapter Pills Navigation */
+  .chapter-selector {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .chapter-selector::-webkit-scrollbar { display: none; }
+
+  .ch-pill {
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: #FFF;
+    border: 1.5px solid var(--border);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .ch-pill.active {
+    background: var(--primary);
+    color: #FFF;
+    border-color: var(--primary);
+  }
+
+  .ch-pill.completed {
+    border-color: var(--success);
+    color: var(--success);
+  }
+  .ch-pill.active.completed {
+    background: var(--success);
+    color: #FFF;
+  }
+
+  /* Parking Zone */
+  .parking-circle {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 3px dashed var(--accent);
+    background: #FFF9F2;
+    margin: 16px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .crumb {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #A05D38;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  /* Scratch Cards */
+  .scratch-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .scratch-card {
+    background: linear-gradient(135deg, #D5D8DC 0%, #ABB2B9 100%);
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid #808B96;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scratch-card.revealed {
+    background: #FFF9F2;
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  .scratch-title {
+    font-weight: 800;
+    font-size: 16px;
+    color: #2C3E50;
+  }
+
+  .scratch-card.revealed .scratch-title {
+    color: var(--accent);
+    font-size: 13px;
+    text-transform: uppercase;
+  }
+
+  .scratch-hint {
+    font-size: 13px;
+    color: #34495E;
+    margin-top: 4px;
+  }
+
+  .scratch-answer {
+    display: none;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-top: 8px;
+  }
+
+  .scratch-card.revealed .scratch-hint {
+    display: none;
+  }
+
+  .scratch-card.revealed .scratch-answer {
+    display: block;
+  }
+
+  /* Shredder animation */
+  @keyframes burnAway {
+    0% { opacity: 1; transform: scale(1); filter: blur(0); }
+    50% { opacity: 0.5; transform: scale(0.95) rotate(-1deg); background: #FFEBEE; }
+    100% { opacity: 0; transform: scale(0.8); filter: blur(6px); }
+  }
+
+  .shredding {
+    animation: burnAway 0.7s forwards;
+  }
+
+  /* Stickers Grid */
+  .stickers-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .sticker-badge {
+    background: linear-gradient(135deg, #FFF5EB 0%, #FFE4CC 100%);
+    border: 2px dashed var(--accent);
+    border-radius: 16px;
+    padding: 14px 10px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 13.5px;
+    color: var(--primary);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  .sticker-badge:active {
+    transform: scale(0.95);
+  }
+
+  .sticker-emoji {
+    font-size: 26px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* Wheel Randomizer */
+  .wheel-result {
+    background: var(--accent-soft);
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    margin-top: 14px;
+    display: none;
+  }
+
+  /* Bottom Navigation */
+  nav.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #FFF;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 4px 10px;
+    z-index: 200;
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.05);
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 10px;
+  }
+
+  .nav-btn.active {
+    color: var(--primary);
+    background: var(--accent-soft);
+  }
+
+  .nav-icon {
+    font-size: 20px;
+    margin-bottom: 2px;
+  }
+
+  /* Toast notification */
+  .toast {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2D1E17;
+    color: #FFF;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+    text-align: center;
+    max-width: 90%;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge-method">Метод сенсорного кода Анны Сарафановой</div>
+  <div class="header-top">
+    <div>
+      <h1>🍪 Пряник-Оракул</h1>
+      <div class="subtitle">Психолог без психолога: раскуси проблему за 5 минут</div>
+    </div>
+    <div class="progress-pill" id="headerProgress">0 / 7</div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- SCREEN 1: HOME / TRACKER -->
+  <div id="screen-home" class="screen">
+    <div class="card">
+      <div class="card-title">📊 Трекер раскушенных проблем</div>
+      <p style="font-size:13.5px; color:var(--text-muted); margin-top:0;">
+        Нажимай на квадратик, чтобы отметить пройденную главу — твой прогресс сохраняется автоматически на этом устройстве!
+      </p>
+      <div id="trackerList"><div class="tracker-item ">
+        <div class="checkbox-custom" onclick="toggleChapterDone(1, event)"></div>
+        <div class="tracker-info" onclick="openChapter(1)">
+          <div class="tracker-name">🍩 1. Сахарная глазурь</div>
+          <div class="tracker-desc">снял маску «у меня всё окей»</div>
+        </div>
+        <button class="btn-open-ch" onclick="openChapter(1)">Открыть</button>
+      </div><div class="tracker-item ">
+        <div class="checkbox-custom" onclick="toggleChapterDone(2, event)"></div>
+        <div class="tracker-info" onclick="openChapter(2)">
+          <div class="tracker-name">🍪 2. Надломленный край</div>
+          <div class="tracker-desc">победил перфекционизм</div>
+        </div>
+        <button class="btn-open-ch" onclick="openChapter(2)">Открыть</button>
+      </div><div class="tracker-item ">
+        <div class="checkbox-custom" onclick="toggleChapterDone(3, event)"></div>
+        <div class="tracker-info" onclick="openChapter(3)">
+          <div class="tracker-name">🌶 3. Специи и перец</div>
+          <div class="tracker-desc">выгрузил злость и тревогу</div>
+        </div>
+        <button class="btn-open-ch" onclick="openChapter(3)">Открыть</button>
+      </div><div class="tracker-item ">
+        <div class="checkbox-custom" onclick="toggleChapterDone(4, event)"></div>
+        <div class="tracker-info" onclick="openChapter(4)">
+          <div class="tracker-name">🍒 4. Пряник с начинкой</div>
+          <div class="tracker-desc">сделал выбор без страха</div>
+        </div>
+        <button class="btn-open-ch" onclick="openChapter(4)">Открыть</button>
+      </div><div class="tracker-item ">
+        <div class="checkbox-custom" onclick="toggleChapterDone(5, event)"></div>
+        <div class="tracker-info" onclick="openChapter(5)">
+          <div class="tracker-name">🥨 5. Крошки на столе</div>
+          <div class="tracker-desc">победил прокрастинацию</div>
+        </div>
+        <button class="btn-open-ch" onclick="openChapter(5)">Открыть</button>
+      </div><div class="tracker-item ">
+        <div class="checkbox-custom" onclick="toggleChapterDone(6, event)"></div>
+        <div class="tracker-info" onclick="openChapter(6)">
+          <div class="tracker-name">🛡 6. Твердая корочка</div>
+          <div class="tracker-desc">отстоял личные границы</div>
+        </div>
+        <button class="btn-open-ch" onclick="openChapter(6)">Открыть</button>
+      </div><div class="tracker-item ">
+        <div class="checkbox-custom" onclick="toggleChapterDone(7, event)"></div>
+        <div class="tracker-info" onclick="openChapter(7)">
+          <div class="tracker-name">❤️ 7. Поделиться пополам</div>
+          <div class="tracker-desc">разобрался в отношениях</div>
+        </div>
+        <button class="btn-open-ch" onclick="openChapter(7)">Открыть</button>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎯 Не знаешь, с чего начать?</div>
+      <p style="font-size:13.5px; color:var(--text-muted); margin-top:0;">
+        Подумай о своей ситуации, закрой глаза и доверись Оракулу — он выберет нужную практику прямо сейчас.
+      </p>
+      <button class="btn btn-accent" onclick="spinWheel()">🎲 Выбрать главу случайно</button>
+      <div id="wheelResult" class="wheel-result">
+        <div style="font-size:12px; text-transform:uppercase; color:var(--accent); font-weight:800;">Твой знак на сегодня:</div>
+        <div id="wheelChapterName" style="font-size:18px; font-weight:800; margin:6px 0; color:var(--primary);"></div>
+        <div id="wheelChapterDesc" style="font-size:13.5px; margin-bottom:12px;"></div>
+        <button class="btn btn-primary" id="wheelGoBtn">Открыть практику →</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🍪 Парковка для твоего пряника</div>
+      <p style="font-size:13.5px; color:var(--text-muted); margin-top:0;">
+        Нет настоящего пряника под рукой? Потапай по кругу ниже, чтобы накрошить виртуальный пряник и сбросить напряжение!
+      </p>
+      <div class="parking-circle" id="parkingZone" onclick="addCrumb(event)">
+        <div style="font-size:38px;">🍪</div>
+        <div style="font-weight:800; color:var(--primary); margin-top:6px;">ЗОНА КРОШЕК</div>
+        <div style="font-size:12px; color:var(--text-muted);">Нажми сюда, чтобы отломить кусочек</div>
+      </div>
+      <div style="text-align:center;">
+        <button onclick="clearCrumbs()" style="background:none; border:none; color:var(--text-muted); font-size:12px; text-decoration:underline; cursor:pointer;">Смахнуть крошки со стола</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: CHAPTERS -->
+  <div id="screen-chapters" class="screen">
+    <div class="chapter-selector" id="chapterPills"><div class="ch-pill  ">🍩 1. Сахарная глазурь </div><div class="ch-pill  ">🍪 2. Надломленный край </div><div class="ch-pill  ">🌶 3. Специи и перец </div><div class="ch-pill active ">🍒 4. Пряник с начинкой </div><div class="ch-pill  ">🥨 5. Крошки на столе </div><div class="ch-pill  ">🛡 6. Твердая корочка </div><div class="ch-pill  ">❤️ 7. Поделиться пополам </div></div>
+    <div id="chapterContent">
+      <div class="card">
+        <div style="font-size:12px; color:var(--accent); font-weight:800; text-transform:uppercase;">Часть II • Когда стоишь на развилке</div>
+        <div class="card-title" style="font-size:21px; margin-top:4px;">🍒 Глава 4. «Пряник с начинкой»</div>
+        <div class="quote-box"><b>Твой запрос:</b> «Я стою на развилке, не знаю, что выбрать, и боюсь пожалеть о решении».</div>
+        <p style="font-size:14.5px;">Снаружи два пряника с начинкой выглядят одинаково. Пока не доберешься до середины, не узнаешь, там кислая вишня, сгущенка или яблоко. Невозможно угадать вкус с расстояния метра.</p>
+        <div style="background:#FFF8F0; padding:14px; border-radius:12px; margin-top:12px;">
+          <div style="font-weight:800; color:var(--primary); font-size:14px; margin-bottom:4px;">🔍 Диагноз Оракула с первого взгляда:</div>
+          <div style="font-size:14px;">Ты пытаешься просчитать будущее на 20 ходов вперед и завис в точке ноль. Правда в том, что любой выбор — это просто способ узнать начинку. Если она окажется не той — ты не обязан доедать весь пряник до конца. Ты всегда можешь поменять курс.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">⏱ Практика на 3 минуты</div>
+        <ol style="padding-left:20px; font-size:14.5px; margin:8px 0;">
+          <li style="margin-bottom:8px;">Представь Вариант А и Вариант Б как два разных пряника на тарелке.</li><li style="margin-bottom:8px;">Сделай «тест тела»: представь, что ты уже выбрал Вариант А. Стало легче дышать, появился азарт — или тело сжалось, как от невкусной каши?</li><li style="margin-bottom:8px;">Убери чужие голоса (мамы, друзей, блогеров) на 5 минут.</li>
+        </ol>
+
+        <div style="background:var(--accent-soft); padding:14px; border-radius:12px; margin:14px 0;">
+          <div style="font-weight:800; color:var(--primary); font-size:14px; margin-bottom:4px;">⚡ Твоё микро-действие на сегодня:</div>
+          <div style="font-size:14px;">Прими решение на тестовый период (на 7 дней). Скажи себе: «Я не выбираю это навсегда, я просто откусываю кусочек, чтобы попробовать».</div>
+        </div>
+
+        <label class="field-label">✍️ От какого варианта в теле становится свободнее дышать?</label>
+        <textarea id="noteInput_4" oninput="saveNote(4)" placeholder="Напиши свою мысль здесь — всё сохраняется автоматически..."></textarea>
+        <div class="saved-badge" id="savedBadge_4">✓ Заметка сохранена</div>
+
+        <div style="margin-top:16px;">
+          <button class="btn btn-primary" onclick="toggleChapterDone(4)">
+            🍪 Отметить главу пройденной
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: SHREDDER -->
+  <div id="screen-shredder" class="screen">
+    <div class="card">
+      <div class="card-title">🌶 Лист-утилизатор токсичного перца</div>
+      <p style="font-size:14px; color:var(--text-muted);">
+        Выпиши сюда всё, что тебя бесит, пугает или душит прямо сейчас. Не выбирай выражения. Никто и никогда это не прочитает.
+      </p>
+      <textarea id="shredderInput" placeholder="Пиши всё, что накопилось..."></textarea>
+      <div style="margin-top:14px;">
+        <button class="btn btn-danger" onclick="shredPepper()">🔥 Перемолоть в крошку и уничтожить</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💬 Выгрузить в сообщество ВК</div>
+      <p style="font-size:13.5px; color:var(--text-muted);">
+        Хочешь сбросить напряжение в нашем пространстве ВКонтакте? Переходи в пост сообщества и поделись состоянием.
+      </p>
+      <a href="https://vk.ru/wall-243307300_16" target="_blank" class="btn btn-outline">Перейти в сообщество ВК →</a>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: ORACLE & MERCH -->
+  <div id="screen-oracle" class="screen active">
+    <div class="card">
+      <div class="card-title">🔮 Когда нужен знак свыше (Скретч-оракул)</div>
+      <p style="font-size:13.5px; color:var(--text-muted);">
+        Сформулируй вопрос, сделай вдох и <b>нажми на любой секретный пряник</b>, чтобы стереть защитный слой!
+      </p>
+      <div class="scratch-grid" id="scratchGrid"><div class="scratch-card">
+        <div class="scratch-title">🪙 Окошко №1 • Секретный пряник</div>
+        <div class="scratch-hint">Нажми пальцем, чтобы стереть скретч-слой</div>
+        <div class="scratch-answer">«Тебе не нужно ничье разрешение. Просто бери и делай».</div>
+      </div><div class="scratch-card">
+        <div class="scratch-title">🪙 Окошко №2 • Секретный пряник</div>
+        <div class="scratch-hint">Нажми пальцем, чтобы стереть скретч-слой</div>
+        <div class="scratch-answer">«Если ты сомневаешься — это уже ответ „нет“. Выбирай себя».</div>
+      </div><div class="scratch-card">
+        <div class="scratch-title">🪙 Окошко №3 • Секретный пряник</div>
+        <div class="scratch-hint">Нажми пальцем, чтобы стереть скретч-слой</div>
+        <div class="scratch-answer">«Идеального момента не будет. Начинай с тем, что есть».</div>
+      </div><div class="scratch-card">
+        <div class="scratch-title">🪙 Окошко №4 • Секретный пряник</div>
+        <div class="scratch-hint">Нажми пальцем, чтобы стереть скретч-слой</div>
+        <div class="scratch-answer">«Отдохни 20 минут без телефона. Ответ придет сам».</div>
+      </div><div class="scratch-card">
+        <div class="scratch-title">🪙 Окошко №5 • Секретный пряник</div>
+        <div class="scratch-hint">Нажми пальцем, чтобы стереть скретч-слой</div>
+        <div class="scratch-answer">«Сделай самый маленький шаг — размером с крошку. Прямо сейчас».</div>
+      </div></div>
+
+      <div style="margin-top:16px; padding-top:14px; border-top:1px dashed var(--border); text-align:center;">
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+          Хочешь вытянуть карту в нашей общей карусели ВКонтакте и обсудить инсайт?
+        </p>
+        <a href="https://vk.ru/wall-243307300_16" target="_blank" class="btn btn-accent">Открыть пост-оракул ВКонтакте →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🩹 SOS-карта экстренной перезагрузки</div>
+      <div style="background:#FFF8F0; border:2px solid var(--primary); border-radius:14px; padding:14px; font-size:13.5px;">
+        <div style="font-weight:800; color:var(--primary); margin-bottom:8px; text-transform:uppercase;">Перезагрузка за 4 шага:</div>
+        <div><b>1. Стоп:</b> почувствовал, что накрывает? Остановись на 30 секунд (медленный вдох/выдох).</div>
+        <div style="margin-top:6px;"><b>2. Тело:</b> возьми пряник, любую вкусняшку или выпей воды. Включи тело, выключи панику.</div>
+        <div style="margin-top:6px;"><b>3. Фильтр:</b> спроси себя: «Что происходит на самом деле — без глазури и лишнего перца?»</div>
+        <div style="margin-top:6px;"><b>4. Крошка:</b> сделай одно микро-действие на 2 минуты прямо сейчас. Ты справляешься!</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✨ Фразы-стикеры поддержки</div>
+      <p style="font-size:13px; color:var(--text-muted); margin-top:0;">
+        Нажми на любую карточку-стикер, чтобы скопировать фразу для статуса или Историй ВК:
+      </p>
+      <div class="stickers-grid" id="stickersGrid"><div class="sticker-badge"><span class="sticker-emoji">🍩</span>Без лишней глазури</div><div class="sticker-badge"><span class="sticker-emoji">🎯</span>Проблема раскушена</div><div class="sticker-badge"><span class="sticker-emoji">🛡</span>Режим твердой корочки: ВКЛ</div><div class="sticker-badge"><span class="sticker-emoji">🌶</span>Не накручивай перец</div><div class="sticker-badge"><span class="sticker-emoji">🍪</span>Мой надломленный край — моя фишка</div><div class="sticker-badge"><span class="sticker-emoji">🥨</span>Двигаюсь крошками</div><div class="sticker-badge"><span class="sticker-emoji">🧠</span>Психолог без психолога</div><div class="sticker-badge"><span class="sticker-emoji">✨</span>Разрешаю себе быть неидеальным</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📝 Твой личный рецепт (Финал)</div>
+      <label class="field-label">Прямо сейчас я разрешаю себе:</label>
+      <textarea id="finalAllow" oninput="saveFinal()" placeholder="Например: не быть идеальным и отдохнуть сегодня вечером..."></textarea>
+      <label class="field-label">Мой первый маленький шаг сегодня:</label>
+      <textarea id="finalStep" oninput="saveFinal()" placeholder="Например: сделать задачу ровно на 5 минут..."></textarea>
+      <div class="saved-badge" id="finalSavedBadge">✓ Сохранено автоматически</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-btn" onclick="switchTab('home', this)">
+    <span class="nav-icon">📊</span>
+    <span>Трекер</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('chapters', this)">
+    <span class="nav-icon">📖</span>
+    <span>7 Глав</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('shredder', this)">
+    <span class="nav-icon">🔥</span>
+    <span>Шредер</span>
+  </button>
+  <button class="nav-btn active" onclick="switchTab('oracle', this)">
+    <span class="nav-icon">🔮</span>
+    <span>Оракул</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast">Стол чист!</div>
+
+<script>
+  const chaptersData = [
+    {
+      id: 1,
+      emoji: "🍩",
+      title: "Сахарная глазурь",
+      short: "снял маску «у меня всё окей»",
+      part: "Часть I • Когда в голове шум",
+      request: "«Вроде все нормально, но внутри пусто / тревожно / что-то не так, а что именно — не пойму».",
+      metaphor: "Посмотри на пряник. Сверху он покрыт гладкой, красивой, сладкой глазурью. Она делает его привлекательным, блестящим и «правильным». Но под ней — плотное тесто, и ты не видишь, что внутри, пока не откусишь.",
+      diagnosis: "Прямо сейчас ты тратишь 80% своей энергии на то, чтобы выглядеть «окей». Для друзей, для подписчиков, для родителей, для самого себя. Ты заливаешь глазурью усталость, злость или скуку. Твоя проблема в том, что под слоем «надо» и «красиво» задохнулось твое настоящее «хочу».",
+      practice: [
+        "Откуси кусочек (или сделай глоток вкусного напитка). Почувствуй, как трескается верхний слой.",
+        "Ответь честно в поле ниже: Что в твоей жизни сейчас держится только на «глазури»? Назови одну вещь, которую ты делаешь только ради одобрения.",
+        "Сброс напряжения: официально разреши себе сегодня в этом одном деле быть неидеальным. Забить. Сказать «нет»."
+      ],
+      microAction: "Сделай одно маленькое действие без «глазури»: выложи неидеальное фото, откажись от встречи, куда не хочешь идти, или ляг спать на час раньше.",
+      question: "Что в моей жизни сейчас держится только на «глазури»?"
+    },
+    {
+      id: 2,
+      emoji: "🍪",
+      title: "Надломленный край",
+      short: "победил перфекционизм",
+      part: "Часть I • Когда в голове шум",
+      request: "«Я боюсь начать, потому что вдруг не получится идеально / я все испорчу / я недостаточно хорош».",
+      metaphor: "Даже у самого красивого пряника края никогда не бывают геометрически идеальными. Где-то чуть больше подрумянилось, где-то откололась крошка. Но делает ли это его менее вкусным? Ни на грамм.",
+      diagnosis: "Ты застрял в ловушке перфекционизма. Идеальность — это форма прокрастинации. Пока ты ждешь идеального момента, жизнь проходит мимо. Трещины и неровности — это не брак, это доказательство того, что вещь настоящая и живая.",
+      practice: [
+        "Отломи от пряника самый некрасивый, неровный кусочек рукой так, как получится.",
+        "Посмотри на место разлома: внутри открылась самая ароматная, мягкая часть. Твоя сила и харизма проявляются именно там, где ты не пытаешься быть безупречным.",
+        "Запиши ниже: Какое одно дело ты сейчас заморозил из-за страха сделать его «неидеально»?"
+      ],
+      microAction: "Сделай черновик этого дела ровно на троечку. Напиши кривой текст, запиши дубль без монтажа, отправь идею в сыром виде. Разреши себе «надломленный край».",
+      question: "Какое дело я заморозил из-за страха сделать его неидеально?"
+    },
+    {
+      id: 3,
+      emoji: "🌶",
+      title: "Специи и перец",
+      short: "выгрузил злость и тревогу",
+      part: "Часть I • Когда в голове шум",
+      request: "«Меня все бесит, я на взводе, накручиваю себя и не могу выключить тревогу в голове».",
+      metaphor: "В настоящий пряник всегда добавляют жгучие специи: имбирь, корицу, гвоздику, иногда черный перец. Если съесть ложку чистого перца — обожжет. Но в правильной пропорции с тестом и медом они дают согревающий вкус.",
+      diagnosis: "Прямо сейчас ты ешь «чистый перец». Твоя злость или тревога — это просто концентрированная энергия, которой не дали выхода. Ты берешь один маленький факт и накручиваешь его в голове до паники. У тебя передоз мыслей и ноль физического действия.",
+      practice: [
+        "Положи кусочек пряника на язык, не глотай сразу. Почувствуй тепло и остроту.",
+        "Отдели факт от специй: «Что произошло на самом деле (сухой факт), а что дорисовала моя фантазия (перец)?» Например: факт — «не ответил 2 часа»; перец — «я надоел, все кончено».",
+        "Заземление: глубокий вдох, задержка на 4 секунды и медленный выдох."
+      ],
+      microAction: "Выгрузи «перец» из головы во вкладке «Шредер» (кнопка внизу экрана) и сотри всё без следа!",
+      question: "Где здесь сухой факт, а где мои «специи» (фантазии)?"
+    },
+    {
+      id: 4,
+      emoji: "🍒",
+      title: "Пряник с начинкой",
+      short: "сделал выбор без страха",
+      part: "Часть II • Когда стоишь на развилке",
+      request: "«Я стою на развилке, не знаю, что выбрать, и боюсь пожалеть о решении».",
+      metaphor: "Снаружи два пряника с начинкой выглядят одинаково. Пока не доберешься до середины, не узнаешь, там кислая вишня, сгущенка или яблоко. Невозможно угадать вкус с расстояния метра.",
+      diagnosis: "Ты пытаешься просчитать будущее на 20 ходов вперед и завис в точке ноль. Правда в том, что любой выбор — это просто способ узнать начинку. Если она окажется не той — ты не обязан доедать весь пряник до конца. Ты всегда можешь поменять курс.",
+      practice: [
+        "Представь Вариант А и Вариант Б как два разных пряника на тарелке.",
+        "Сделай «тест тела»: представь, что ты уже выбрал Вариант А. Стало легче дышать, появился азарт — или тело сжалось, как от невкусной каши?",
+        "Убери чужие голоса (мамы, друзей, блогеров) на 5 минут."
+      ],
+      microAction: "Прими решение на тестовый период (на 7 дней). Скажи себе: «Я не выбираю это навсегда, я просто откусываю кусочек, чтобы попробовать».",
+      question: "От какого варианта в теле становится свободнее дышать?"
+    },
+    {
+      id: 5,
+      emoji: "🥨",
+      title: "Крошки на столе",
+      short: "победил прокрастинацию",
+      part: "Часть II • Когда стоишь на развилке",
+      request: "«Задача кажется огромной, я в ступоре, прокрастинирую и чувствую вину за то, что ничего не делаю».",
+      metaphor: "Никто не засовывает целый огромный пряник в рот за один раз — им подавишься. Даже самый большой пряник съедается по кусочкам, оставляя сладкие крошки на столе.",
+      diagnosis: "Ты смотришь на цель как на гору, которую нужно проглотить целиком. От этого мозг включает энергосбережение и отправляет тебя листать ленту. Тебе не нужен подвиг — тебе нужна одна крошка.",
+      practice: [
+        "Найди самую маленькую крошку (или отщипни кусочек размером со спичечную головку) и съешь ее.",
+        "Уменьши задачу в 10 раз: что можно сделать за 2 минуты? Не «сделать проект», а создать пустой файл и написать заголовок.",
+        "Зафиксируй победу: крошка съедена — мозг получает дофамин от факта завершения."
+      ],
+      microAction: "Поставь таймер на 5 минут и сделай самую микроскопическую часть задачи. Когда таймер прозвенит, ты имеешь полное право остановиться.",
+      question: "Какой микро-шаг размером с крошку я сделаю за 2 минуты?"
+    },
+    {
+      id: 6,
+      emoji: "🛡",
+      title: "Твердая корочка",
+      short: "отстоял личные границы",
+      part: "Часть III • Когда сложно с людьми",
+      request: "«Мной пользуются, я не умею говорить „нет“, терплю то, что мне не нравится, а потом взрываюсь».",
+      metaphor: "У хорошего пряника всегда есть плотная запеченная корочка. Она нужна, чтобы пряник держал форму и не превратился в бесформенную кашу, если на него надавить.",
+      diagnosis: "У тебя «сырая» корочка. Ты боишься показаться неудобным и позволяешь всем откусывать от твоего времени и сил. Личные границы — это не забор с колючей проволокой, а инструкция, как с тобой можно, а как нельзя.",
+      practice: [
+        "Постучи пальцем по корочке пряника или по краю стола/телефона. Почувствуй эту упругую плотность.",
+        "Вспомни, где ты сейчас «проминаешься»: кому сказал «да», хотя внутри все кричало «нет»?",
+        "Отрепетируй вслух фразу-щит без оправданий: «Мне сейчас это не подходит» или «Я не смогу с этим помочь»."
+      ],
+      microAction: "Откажись от одной мелкой просьбы или предложения, которое тебе неприятно или невыгодно. Просто скажи «нет» спокойно и с улыбкой.",
+      question: "Где я сейчас проминаюсь и кому пора сказать спокойное «нет»?"
+    },
+    {
+      id: 7,
+      emoji: "❤️",
+      title: "Поделиться пополам",
+      short: "разобрался в отношениях",
+      part: "Часть III • Когда сложно с людьми",
+      request: "«Мне одиноко, я запутался в отношениях / дружбе, не понимаю, стоит ли вкладываться в этого человека».",
+      metaphor: "Пряник легко разломить на двоих. Когда делишься с близким человеком, вы не высчитываете крошки с линейкой — обоим тепло. А если кто-то забирает середину с начинкой, оставляя тебе сухие края, радости от такого чаепития ноль.",
+      diagnosis: "В твоем окружении есть перекос: либо ты отдаешь в одни ворота и опустошаешься, либо закрылся в броне. Здоровые отношения — это обмен теплом, а не игра в одни ворота.",
+      practice: [
+        "Разломи пряник (или представь две равные половинки).",
+        "Сделай чек-ап человека: 1) После общения с ним энергии больше или меньше? 2) Можно ли рядом с ним быть неидеальным? 3) Делает ли он шаг навстречу?",
+        "Съешь свою половинку с мыслью: «Я выбираю тех, кто выбирает меня»."
+      ],
+      microAction: "Если человек прошел проверку — напиши ему теплое сообщение без повода. Если нет — перестань бегать за ним и вложи это время в себя.",
+      question: "Выводы после чек-апа отношений:"
+    }
+  ];
+
+  const scratchSecrets = [
+    { num: 1, text: "«Тебе не нужно ничье разрешение. Просто бери и делай»." },
+    { num: 2, text: "«Если ты сомневаешься — это уже ответ „нет“. Выбирай себя»." },
+    { num: 3, text: "«Идеального момента не будет. Начинай с тем, что есть»." },
+    { num: 4, text: "«Отдохни 20 минут без телефона. Ответ придет сам»." },
+    { num: 5, text: "«Сделай самый маленький шаг — размером с крошку. Прямо сейчас»." }
+  ];
+
+  const stickersList = [
+    { emoji: "🍩", text: "Без лишней глазури" },
+    { emoji: "🎯", text: "Проблема раскушена" },
+    { emoji: "🛡", text: "Режим твердой корочки: ВКЛ" },
+    { emoji: "🌶", text: "Не накручивай перец" },
+    { emoji: "🍪", text: "Мой надломленный край — моя фишка" },
+    { emoji: "🥨", text: "Двигаюсь крошками" },
+    { emoji: "🧠", text: "Психолог без психолога" },
+    { emoji: "✨", text: "Разрешаю себе быть неидеальным" }
+  ];
+
+  // State in localStorage
+  let state = JSON.parse(localStorage.getItem('pryanik_oracle_state_v1')) || {
+    completed: {},
+    notes: {},
+    finalAllow: "",
+    finalStep: "",
+    activeChapter: 1
+  };
+
+  function saveState() {
+    localStorage.setItem('pryanik_oracle_state_v1', JSON.stringify(state));
+    updateProgress();
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function updateProgress() {
+    const count = Object.values(state.completed).filter(Boolean).length;
+    document.getElementById('headerProgress').textContent = `${count} / 7`;
+  }
+
+  // Render Tracker
+  function renderTracker() {
+    const list = document.getElementById('trackerList');
+    list.innerHTML = '';
+    chaptersData.forEach(ch => {
+      const isDone = !!state.completed[ch.id];
+      const item = document.createElement('div');
+      item.className = `tracker-item ${isDone ? 'done' : ''}`;
+      item.innerHTML = `
+        <div class="checkbox-custom" onclick="toggleChapterDone(${ch.id}, event)">${isDone ? '✓' : ''}</div>
+        <div class="tracker-info" onclick="openChapter(${ch.id})">
+          <div class="tracker-name">${ch.emoji} ${ch.id}. ${ch.title}</div>
+          <div class="tracker-desc">${ch.short}</div>
+        </div>
+        <button class="btn-open-ch" onclick="openChapter(${ch.id})">Открыть</button>
+      `;
+      list.appendChild(item);
+    });
+    updateProgress();
+  }
+
+  function toggleChapterDone(id, e) {
+    if (e) e.stopPropagation();
+    state.completed[id] = !state.completed[id];
+    saveState();
+    renderTracker();
+    renderChapterPills();
+    if (document.getElementById('screen-chapters').classList.contains('active')) {
+      renderActiveChapter();
+    }
+    showToast(state.completed[id] ? '🎉 Проблема раскушена! Сохранено' : 'Отметка снята');
+  }
+
+  // Navigation
+  function switchTab(tabName, btnEl) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(`screen-${tabName}`).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openChapter(id) {
+    state.activeChapter = id;
+    saveState();
+    renderChapterPills();
+    renderActiveChapter();
+    const chNavBtn = document.querySelectorAll('.nav-btn')[1];
+    switchTab('chapters', chNavBtn);
+  }
+
+  function renderChapterPills() {
+    const container = document.getElementById('chapterPills');
+    container.innerHTML = '';
+    chaptersData.forEach(ch => {
+      const pill = document.createElement('div');
+      const isDone = !!state.completed[ch.id];
+      pill.className = `ch-pill ${state.activeChapter === ch.id ? 'active' : ''} ${isDone ? 'completed' : ''}`;
+      pill.textContent = `${ch.emoji} ${ch.id}. ${ch.title} ${isDone ? '✓' : ''}`;
+      pill.onclick = () => {
+        state.activeChapter = ch.id;
+        saveState();
+        renderChapterPills();
+        renderActiveChapter();
+      };
+      container.appendChild(pill);
+    });
+  }
+
+  function renderActiveChapter() {
+    const ch = chaptersData.find(c => c.id === state.activeChapter) || chaptersData[0];
+    const isDone = !!state.completed[ch.id];
+    const savedNote = state.notes[ch.id] || '';
+    const container = document.getElementById('chapterContent');
+
+    container.innerHTML = `
+      <div class="card">
+        <div style="font-size:12px; color:var(--accent); font-weight:800; text-transform:uppercase;">${ch.part}</div>
+        <div class="card-title" style="font-size:21px; margin-top:4px;">${ch.emoji} Глава ${ch.id}. «${ch.title}»</div>
+        <div class="quote-box"><b>Твой запрос:</b> ${ch.request}</div>
+        <p style="font-size:14.5px;">${ch.metaphor}</p>
+        <div style="background:#FFF8F0; padding:14px; border-radius:12px; margin-top:12px;">
+          <div style="font-weight:800; color:var(--primary); font-size:14px; margin-bottom:4px;">🔍 Диагноз Оракула с первого взгляда:</div>
+          <div style="font-size:14px;">${ch.diagnosis}</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">⏱ Практика на 3 минуты</div>
+        <ol style="padding-left:20px; font-size:14.5px; margin:8px 0;">
+          ${ch.practice.map(step => `<li style="margin-bottom:8px;">${step}</li>`).join('')}
+        </ol>
+
+        <div style="background:var(--accent-soft); padding:14px; border-radius:12px; margin:14px 0;">
+          <div style="font-weight:800; color:var(--primary); font-size:14px; margin-bottom:4px;">⚡ Твоё микро-действие на сегодня:</div>
+          <div style="font-size:14px;">${ch.microAction}</div>
+        </div>
+
+        <label class="field-label">✍️ ${ch.question}</label>
+        <textarea id="noteInput_${ch.id}" oninput="saveNote(${ch.id})" placeholder="Напиши свою мысль здесь — всё сохраняется автоматически...">${savedNote}</textarea>
+        <div class="saved-badge" id="savedBadge_${ch.id}">✓ Заметка сохранена</div>
+
+        <div style="margin-top:16px;">
+          <button class="btn ${isDone ? 'btn-outline' : 'btn-primary'}" onclick="toggleChapterDone(${ch.id})">
+            ${isDone ? '✓ Проблема раскушена (отменить)' : '🍪 Отметить главу пройденной'}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function saveNote(id) {
+    const val = document.getElementById(`noteInput_${id}`).value;
+    state.notes[id] = val;
+    saveState();
+    const badge = document.getElementById(`savedBadge_${id}`);
+    if (badge) {
+      badge.classList.add('show');
+      clearTimeout(window.noteTimer);
+      window.noteTimer = setTimeout(() => badge.classList.remove('show'), 1500);
+    }
+  }
+
+  // Wheel randomizer
+  function spinWheel() {
+    const rand = chaptersData[Math.floor(Math.random() * chaptersData.length)];
+    const resBox = document.getElementById('wheelResult');
+    document.getElementById('wheelChapterName').textContent = `${rand.emoji} Глава ${rand.id}. «${rand.title}»`;
+    document.getElementById('wheelChapterDesc').textContent = `Фокус: ${rand.short}`;
+    document.getElementById('wheelGoBtn').onclick = () => openChapter(rand.id);
+    resBox.style.display = 'block';
+    showToast('🎲 Оракул выбрал главу!');
+  }
+
+  // Parking crumbs
+  function addCrumb(e) {
+    const zone = document.getElementById('parkingZone');
+    const rect = zone.getBoundingClientRect();
+    for (let i = 0; i < 4; i++) {
+      const crumb = document.createElement('div');
+      crumb.className = 'crumb';
+      const offsetX = (Math.random() - 0.5) * 40;
+      const offsetY = (Math.random() - 0.5) * 40;
+      crumb.style.left = (e.clientX - rect.left + offsetX) + 'px';
+      crumb.style.top = (e.clientY - rect.top + offsetY) + 'px';
+      crumb.style.width = (4 + Math.random() * 6) + 'px';
+      crumb.style.height = crumb.style.width;
+      zone.appendChild(crumb);
+    }
+    showToast('Хрусть! Минус 10% напряжения 🍪');
+  }
+
+  function clearCrumbs() {
+    document.querySelectorAll('#parkingZone .crumb').forEach(c => c.remove());
+    showToast('Стол чист!');
+  }
+
+  // Shredder
+  function shredPepper() {
+    const input = document.getElementById('shredderInput');
+    if (!input.value.trim()) {
+      showToast('Сначала напиши, что тебя бесит!');
+      return;
+    }
+    input.classList.add('shredding');
+    setTimeout(() => {
+      input.value = '';
+      input.classList.remove('shredding');
+      showToast('🔥 Перемололи в крошку! Этого больше нет.');
+    }, 700);
+  }
+
+  // Scratch Oracle
+  function renderScratch() {
+    const grid = document.getElementById('scratchGrid');
+    grid.innerHTML = '';
+    scratchSecrets.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'scratch-card';
+      card.innerHTML = `
+        <div class="scratch-title">🪙 Окошко №${item.num} • Секретный пряник</div>
+        <div class="scratch-hint">Нажми пальцем, чтобы стереть скретч-слой</div>
+        <div class="scratch-answer">${item.text}</div>
+      `;
+      card.onclick = () => {
+        card.classList.toggle('revealed');
+      };
+      grid.appendChild(card);
+    });
+  }
+
+  // Stickers
+  function renderStickers() {
+    const grid = document.getElementById('stickersGrid');
+    grid.innerHTML = '';
+    stickersList.forEach(st => {
+      const el = document.createElement('div');
+      el.className = 'sticker-badge';
+      el.innerHTML = `<span class="sticker-emoji">${st.emoji}</span>${st.text}`;
+      el.onclick = () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(`${st.emoji} ${st.text} #ПряникОракул`);
+        }
+        showToast(`Скопировано: «${st.text}»`);
+      };
+      grid.appendChild(el);
+    });
+  }
+
+  // Final notes
+  function loadFinal() {
+    document.getElementById('finalAllow').value = state.finalAllow || '';
+    document.getElementById('finalStep').value = state.finalStep || '';
+  }
+
+  function saveFinal() {
+    state.finalAllow = document.getElementById('finalAllow').value;
+    state.finalStep = document.getElementById('finalStep').value;
+    saveState();
+    const badge = document.getElementById('finalSavedBadge');
+    badge.classList.add('show');
+    clearTimeout(window.finalTimer);
+    window.finalTimer = setTimeout(() => badge.classList.remove('show'), 1500);
+  }
+
+  // Init
+  renderTracker();
+  renderChapterPills();
+  renderActiveChapter();
+  renderScratch();
+  renderStickers();
+  loadFinal();
+</script>
+
+
+</body></html>
